@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Order Management Challenge",
+    "_postman_id": "b7f2f1d8-0000-4f2b-9f7a-000000000000",
+    "description": "Collection to test the Order Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"changeme\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/auth/register", "host": ["{{base_url}}"], "path": ["auth","register"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"changeme\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth","login"] }
+      }
+    },
+    {
+      "name": "Orders - Create (success)",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}" } ] },
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lab\": \"LabX\",\n  \"patient\": \"Fulano\",\n  \"customer\": \"Hospital Y\",\n  \"services\": [\n    { \"name\": \"Hemograma\", \"value\": 50 },\n    { \"name\": \"Bioquímica\", \"value\": 120 }\n  ]\n}"
+        },
+        "url": { "raw": "{{base_url}}/orders", "host": ["{{base_url}}"], "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Orders - Create (no services)",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}" } ] },
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lab\": \"LabX\",\n  \"patient\": \"Fulano\",\n  \"customer\": \"Hospital Y\",\n  \"services\": []\n}"
+        },
+        "url": { "raw": "{{base_url}}/orders", "host": ["{{base_url}}"], "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Orders - List",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}" } ] },
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/orders?page=1&limit=10", "host": ["{{base_url}}"], "path": ["orders"], "query": [ { "key": "page", "value": "1" }, { "key": "limit", "value": "10" } ] }
+      }
+    },
+    {
+      "name": "Orders - Advance",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}" } ] },
+        "method": "PATCH",
+        "url": { "raw": "{{base_url}}/orders/{{order_id}}/advance", "host": ["{{base_url}}"], "path": ["orders","{{order_id}}","advance"] }
+      }
+    },
+    {
+      "name": "Orders - Delete",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}" } ] },
+        "method": "DELETE",
+        "url": { "raw": "{{base_url}}/orders/{{order_id}}", "host": ["{{base_url}}"], "path": ["orders","{{order_id}}"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "order_id", "value": "" }
+  ]
+}
